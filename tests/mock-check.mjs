@@ -1,0 +1,28 @@
+// Checks the DEMO-ONLY mock mode (dev server, ?mock=1) and the unconfigured notice.
+import { chromium } from "playwright";
+import { spawn } from "node:child_process";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const S = ROOT + "/docs/screenshots";
+const server = spawn("npx", ["vite", "--port", "5179", "--strictPort", "--host", "localhost"], { cwd: ROOT });
+await new Promise((r) => setTimeout(r, 3000));
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
+await ctx.route(/recaptcha|firebasevertexai|firebaseappcheck/, (r) => r.abort());
+const p = await ctx.newPage();
+const errs = []; p.on("pageerror", (e) => errs.push(e.message));
+await p.goto("http://localhost:5179/");
+await p.waitForTimeout(1200);
+console.log("unconfigured notice visible:", await p.locator("#setupNotice").isVisible(), "| mock banner hidden:", await p.locator("#mockBanner").isHidden());
+await p.screenshot({ path: S + "/13-unconfigured-notice.png" });
+await p.goto("http://localhost:5179/?mock=1#/");
+await p.waitForTimeout(1200);
+console.log("mock banner visible:", await p.locator("#mockBanner").isVisible());
+await p.click('.agent-open:has-text("Recipe Helper")');
+await p.fill("#msgIn", "eggs and rice"); await p.click(".composer button");
+await p.waitForTimeout(3000);
+console.log("mock reply:", (await p.innerText(".msg.bot")).slice(0, 90).replace(/\n/g, " "));
+await p.screenshot({ path: S + "/14-mock-mode.png" });
+console.log("page errors:", errs.length ? errs : "none");
+await b.close(); server.kill(); process.exit(0);

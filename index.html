@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Agent Builder: make your own AI helper in one line. Private agents run on your device with Gemini Nano; others use the cloud only when it helps. Powered by Firebase AI Logic." />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>Agent Builder: your own AI helper, private when it matters</title>
+  </head>
+  <body>
+    <div id="mockBanner" class="mock-banner" hidden>DEMO MOCK MODE: no real AI is running. Replies are canned text for checking the screens. Turn it off in src/config.js.</div>
+    <header class="top">
+      <a class="brand" href="#/" aria-label="Agent Builder home">
+        <span class="logo" aria-hidden="true">✦</span>
+        <span><b>Agent Builder</b><small>AI helpers for everyday people</small></span>
+      </a>
+      <div class="pills">
+        <span id="netPill" class="pill" role="status"></span>
+        <button id="devPill" class="pill pill-btn" aria-controls="devicePanel" aria-expanded="false"></button>
+      </div>
+    </header>
+    <div id="offlineBanner" class="offline" role="alert" hidden></div>
+    <section id="devicePanel" class="devpanel card" hidden aria-label="On-device AI setup"></section>
+    <div id="setupNotice" class="notice" hidden></div>
+    <main id="view" tabindex="-1"></main>
+    <div id="modal" class="modal" hidden role="dialog" aria-modal="true"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <footer class="foot">
+      Built with <a href="https://firebase.google.com/docs/ai-logic" target="_blank" rel="noopener">Firebase AI Logic</a>: Gemini Nano on your device, Gemini in the cloud. Your agents and notes are saved only in this browser.
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

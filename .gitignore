@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.firebase/
+.firebaserc
+firebase-debug.log*
+# secrets: never commit
+.env
+.env.*
+!.env.example
+*.key
+*serviceAccount*.json
+service-account*.json
+# App Check debug tokens belong in .env.local only
+appcheck-debug-token*
+.DS_Store
+.testbuild/
+tests/results.json
+.repro/

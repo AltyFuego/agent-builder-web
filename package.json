@@ -1,0 +1,28 @@
+{
+  "name": "agent-builder-web",
+  "version": "1.0.0",
+  "description": "Agent Builder for the web: build your own AI helper in one line. Hybrid on-device (Gemini Nano in Chrome) + cloud inference via Firebase AI Logic.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src",
+    "deploy": "npm run build && firebase deploy --only hosting",
+    "test:e2e": "node tests/make-testbuild.mjs && node tests/e2e.mjs",
+    "test:mock": "node tests/mock-check.mjs",
+    "test:faults": "node tests/make-testbuild.mjs && node tests/faults.mjs"
+  },
+  "dependencies": {
+    "firebase": "13.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "playwright": "^1.65.1",
+    "vite": "^8.3.8"
+  }
+}
